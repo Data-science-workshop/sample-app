@@ -12,6 +12,10 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - run: mvn -B test
+      - run: mvn -B verify
+        env:
+          APP_TOKEN: demo-token-123
+          ADMIN_TOKEN: admin-token-456
 
   docker:
     needs: build
